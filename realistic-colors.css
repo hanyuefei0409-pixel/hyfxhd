@@ -1,0 +1,39 @@
+/* Both aqueous reagents in this experiment are colorless. Blue-gray is used
+   only at edges to make transparent liquid visible against the background. */
+.reagent-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 2px;
+}
+.reagent-name b { font-size: 13px; }
+.reagent-name em {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+  font-style: normal;
+}
+.reagent-swatch {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #9caaa5;
+  border-radius: 50%;
+  box-shadow: inset 3px 3px 6px #fff, 0 1px 2px #1b392522;
+}
+.reagent-swatch.clear {
+  background: linear-gradient(135deg, #fff 5%, #dcebed 45%, #fff 58%, #cfe0e2);
+}
+.controls .reagent-name + label { margin-top: 13px; }
+.burette {
+  background: linear-gradient(90deg, #ffffff88, #d5e3e577 45%, #ffffffaa 58%, #c8d9dc66);
+}
+.burette-liquid {
+  background: linear-gradient(90deg, #edf6f777, #cfe2e588 50%, #faffff99);
+  border-top: 1px solid #9db6bb;
+}
+.solution {
+  background: linear-gradient(90deg, #f8ffff77 0%, #d9eaec88 38%, #ffffff99 53%, #d0e3e688 100%);
+  border-top: 2px solid #a9c4c8;
+  box-shadow: inset 0 -12px 20px #a8bec233;
+}
+.lab-link{display:inline-block;margin-right:8px;padding:10px 13px;border-radius:9px;background:#196b4a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold}

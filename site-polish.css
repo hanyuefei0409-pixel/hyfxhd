@@ -1,0 +1,56 @@
+:root{--lux-ink:#13231c;--lux-green:#123f30;--lux-green-2:#1b6048;--lux-mint:#dff0e6;--lux-lime:#d8ee91;--lux-paper:#f4f1e8;--lux-card:#fffef9;--lux-line:#d9ded5;--lux-muted:#68766f;--lux-blue:#5e91a2;--lux-shadow:0 18px 55px rgba(27,48,38,.10);--lux-shadow-soft:0 7px 24px rgba(27,48,38,.075);--lux-radius:16px}
+html{scroll-behavior:smooth;background:var(--lux-paper)}body{color:var(--lux-ink);background:radial-gradient(circle at 8% 0%,rgba(167,202,183,.22),transparent 27rem),radial-gradient(circle at 100% 20%,rgba(131,174,188,.13),transparent 30rem),var(--lux-paper);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(20,64,48,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,64,48,.035) 1px,transparent 1px);background-size:34px 34px}::selection{background:var(--lux-lime);color:var(--lux-green)}
+header,header.topbar{position:relative;z-index:50;background:linear-gradient(110deg,#0e3528,#174a38 64%,#1b5842);box-shadow:0 8px 28px rgba(12,43,32,.18);border-bottom:1px solid rgba(255,255,255,.09)}header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(216,238,145,.65),transparent)}header a{transition:opacity .2s,transform .2s}header a:hover{opacity:.78}header b,.brand{letter-spacing:-.02em}.brand span,header b span{box-shadow:inset 0 0 0 1px rgba(18,63,48,.12)}
+h1{letter-spacing:-.045em;color:var(--lux-ink)}h2,h3{letter-spacing:-.02em}main{animation:lux-page-in .45s ease both}@keyframes lux-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+button,select,input,a{font:inherit}button,a[class*="entry"],a[class*="link"]{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}button:hover:not(:disabled),a[class*="entry"]:hover,a[class*="link"]:hover{transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(0) scale(.985)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgba(78,139,112,.28);outline-offset:2px}
+select,input[type="search"],input[type="text"],input[type="number"]{border-color:var(--lux-line)!important;box-shadow:inset 0 1px 2px rgba(24,52,40,.04)}input[type="range"]{accent-color:var(--lux-green-2)}
+.panel,.card,.experiment-card,.module-card,.player-card,.control-desk,.notice,.coming{box-shadow:var(--lux-shadow-soft);border-color:rgba(33,74,56,.12)!important}.panel,.player-card{background:linear-gradient(145deg,rgba(255,255,252,.98),rgba(250,249,243,.98))!important}.panel:hover,.player-card:hover{border-color:rgba(33,91,66,.22)!important}
+.hero{position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:220px;height:220px;right:4%;top:-85px;border:1px solid rgba(42,102,76,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(42,102,76,.035),0 0 0 58px rgba(91,145,162,.025);pointer-events:none}.hero:after{content:"H₂O   CO₂   Fe³⁺   Δ   ⇌";position:absolute;right:5%;bottom:15px;color:rgba(25,77,57,.10);font:18px "Cambria Math",serif;letter-spacing:.22em;pointer-events:none}
+.filters,nav#sectionNav{background:rgba(255,254,249,.72)!important;border:1px solid rgba(29,78,58,.11);border-radius:13px;padding:7px!important;box-shadow:0 8px 25px rgba(28,52,42,.055);backdrop-filter:blur(12px)}.filters button,nav#sectionNav a,nav#sectionNav button{border-radius:8px!important}.filters button.active,.filters button:hover,nav#sectionNav a.active,nav#sectionNav button.active{background:var(--lux-green)!important;color:#fff!important;box-shadow:0 5px 15px rgba(18,63,48,.18)}
+.cards .card,.experiment-card,.module-card{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.cards .card:before,.experiment-card:before,.module-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--lux-green-2));opacity:.72}.cards .card:hover,.experiment-card:hover,.module-card:hover{transform:translateY(-4px);box-shadow:var(--lux-shadow);border-color:rgba(30,99,70,.25)!important}
+.status,.player-badge{background:linear-gradient(90deg,rgba(221,237,224,.85),rgba(238,243,233,.85))!important;border:1px solid rgba(48,103,75,.10)}.metrics>div,.data-grid>div,.player-metrics>div{border:1px solid rgba(32,75,56,.07);box-shadow:inset 0 1px rgba(255,255,255,.8)}
+.instrument,.large-vessel{box-shadow:inset 0 1px rgba(255,255,255,.85),inset 0 -30px 60px rgba(39,66,54,.035)}.screen{box-shadow:inset 0 0 35px rgba(114,198,133,.08),0 8px 18px rgba(24,45,36,.18)}.vessel,.player-beaker{filter:drop-shadow(0 12px 12px rgba(31,63,50,.12))}
+.chemistry-guide>div,.procedure,.boundary,#teachingTip{box-shadow:inset 0 1px rgba(255,255,255,.82)}.chemistry-guide strong,.player-equation{font-family:"Cambria Math","STIX Two Math","Microsoft YaHei",serif!important}
+.notice{background:linear-gradient(112deg,#123d2f,#1d5a43)!important}.notice:before{content:"●";color:var(--lux-lime);font-size:9px}.coming{background:linear-gradient(135deg,rgba(255,254,249,.95),rgba(237,243,236,.92))!important}
+footer{color:var(--lux-muted)!important;border-top:1px solid rgba(31,68,52,.08)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:rgba(30,67,51,.045)}::-webkit-scrollbar-thumb{background:rgba(45,91,69,.27);border-radius:10px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:rgba(45,91,69,.43);background-clip:padding-box}
+@media(max-width:720px){body:before{background-size:26px 26px}.hero:before,.hero:after{display:none}.panel,.player-card{border-radius:12px!important}.filters,nav#sectionNav{border-radius:10px}}
+
+/* Landing quantitative demo */
+body:has(.topbar) .intro{background:linear-gradient(125deg,rgba(255,254,249,.82),rgba(226,239,231,.78));border:1px solid rgba(33,81,60,.1);border-radius:18px;padding:22px 25px;box-shadow:var(--lux-shadow-soft)}body:has(.topbar) .workspace>section,body:has(.topbar) .workspace>aside{border-radius:16px!important;box-shadow:var(--lux-shadow-soft)}
+/* Catalog and curriculum */
+body:has(#cards) .hero,body:has(#sections) .hero{background:linear-gradient(125deg,rgba(255,254,250,.85),rgba(222,237,228,.76));border:1px solid rgba(31,78,58,.1);border-radius:20px;padding:28px 30px;box-shadow:var(--lux-shadow-soft)}body:has(#sections) section.category-section{background:rgba(255,254,249,.72);border:1px solid rgba(27,73,54,.09);border-radius:16px;padding:17px;box-shadow:var(--lux-shadow-soft)}
+/* Experiment players */
+.player-intro{position:relative}.player-intro:after{content:"VIRTUAL CHEMISTRY LAB";position:absolute;right:0;bottom:-9px;font:8px monospace;letter-spacing:.18em;color:rgba(31,78,59,.26)}.mix-button,#run,.take-button,#addReagent,#buildPreset{background:linear-gradient(110deg,#174d3a,#23684e)!important;box-shadow:0 7px 17px rgba(20,72,52,.17)}.mix-button:hover,#run:hover,.take-button:hover,#addReagent:hover,#buildPreset:hover{box-shadow:0 10px 23px rgba(20,72,52,.25)!important}
+/* Immersive room keeps a richer game identity */
+body:has(.room){background:radial-gradient(circle at 50% -10%,rgba(230,240,230,.55),transparent 34rem),#d8d2c5}.room{box-shadow:0 24px 70px rgba(49,36,24,.18)!important}.starter-guide{box-shadow:0 12px 32px rgba(17,62,45,.16)!important}.equipment,.object-inspector,.added-list{backdrop-filter:blur(6px)}
+
+/* Desktop readability: the original compact type was designed like an
+   instrument panel and became too small on ordinary notebook screens. */
+@media(min-width:900px){
+  body{font-size:16px;line-height:1.55}
+  p,li{font-size:14px!important;line-height:1.7}
+  button,select,input{font-size:14px!important;min-height:38px}
+  label,output,summary,details{font-size:13px!important}
+  small{font-size:12px!important;line-height:1.45}
+  footer{font-size:12px!important}
+  header a,header small,header div,.status{font-size:13px!important}
+  .hero p,.hero span,.intro p,.intro span,.player-intro p,.player-intro span,.mission p,.mission span{font-size:14px!important}
+  .card p,.experiment-card p,.module-card p,.teacher p,.coming p{font-size:13px!important}
+  .card h3,.experiment-card h3,.module-card h3{font-size:16px!important;line-height:1.4}
+  .tag,.tags span{font-size:11px!important}
+  .equation,.player-equation,.chemistry-guide strong{font-size:13px!important;line-height:1.65}
+  .panel-title i,.head i,.section-title>span{font-size:13px!important}
+  .panel-title small,.head small,.section-title small{font-size:12px!important}
+  .controls label,.player-reagent label,.reagent label,.dose label{font-size:13px!important}
+  .status,.phase,.player-badge,.result-badge{font-size:14px!important}
+  .metrics small,.metric small,.player-metrics small,.data-grid small{font-size:12px!important}
+  .observation,.model,.player-observation,.player-model,.calculation,.boundary,#teachingTip{font-size:13px!important;line-height:1.7}
+  .operation-text,#stageMessage,#feedback,.procedure{font-size:13px!important;line-height:1.6}
+  .equipment b,.bench-item b{font-size:12px!important}
+  .equipment em,.reagent-bottle:after{font-size:10px!important}
+  .space-toolbar b{font-size:13px!important}.space-toolbar span{font-size:11px!important}.space-toolbar button{font-size:12px!important}
+  .drop-zone span,.object-inspector span,.object-inspector button,.added-list p,.added-list div,.added-list button{font-size:12px!important}
+  .starter-guide b{font-size:14px!important}.starter-guide span,.starter-guide button{font-size:12px!important}
+  .desk-title b{font-size:13px!important}.desk-title small,.progress-panel ol,.data-panel details{font-size:12px!important}
+}

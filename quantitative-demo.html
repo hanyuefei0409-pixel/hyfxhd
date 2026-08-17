@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向课堂演示的定量化学虚拟实验室原型">
+  <title>丹丹的化学星球 · 盐酸与碳酸钠</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="realistic-colors.css">
+  <link rel="stylesheet" href="site-polish.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">丹丹的化学星球 <span>课堂原型 0.1</span></a>
+    <div class="status"><i></i> <a href="experiments.html" style="color:inherit;text-decoration:none">进入重点实验库 →</a></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">定量反应演示</p>
+        <h1>盐酸与碳酸钠溶液</h1>
+        <p>调整浓度和体积，观察加酸量如何决定体系组成与 CO₂ 产量。</p>
+      </div>
+      <div><a href="experiments.html" class="lab-link">浏览更多实验</a> <button id="resetBtn" class="secondary">↻ 重置实验</button></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="controls card">
+        <div class="section-title"><span>01</span><div><b>准备试剂</b><small>输入溶液参数</small></div></div>
+
+        <div class="reagent-name"><span class="reagent-swatch clear"></span><b>碳酸钠溶液</b><em>无色透明</em></div>
+        <label for="carbonateConcentration">Na₂CO₃ 浓度 <output id="carbonateConcentrationValue">0.50 mol/L</output></label>
+        <input id="carbonateConcentration" type="range" min="0.05" max="2" step="0.05" value="0.50">
+        <label for="carbonateVolume">Na₂CO₃ 体积 <output id="carbonateVolumeValue">50.0 mL</output></label>
+        <input id="carbonateVolume" type="range" min="5" max="200" step="1" value="50">
+
+        <hr>
+
+        <div class="reagent-name"><span class="reagent-swatch clear"></span><b>稀盐酸</b><em>无色透明</em></div>
+        <label for="acidConcentration">HCl 浓度 <output id="acidConcentrationValue">1.00 mol/L</output></label>
+        <input id="acidConcentration" type="range" min="0.05" max="3" step="0.05" value="1.00">
+        <label for="acidVolume">计划加入 HCl <output id="acidVolumeValue">50.0 mL</output></label>
+        <input id="acidVolume" type="range" min="0" max="200" step="1" value="50">
+
+        <div class="quick-title">课堂对比点</div>
+        <div class="quick-buttons">
+          <button data-ratio="0.5">½ 当量</button>
+          <button data-ratio="1">第一当量点</button>
+          <button data-ratio="2">第二当量点</button>
+          <button data-ratio="2.4">酸过量</button>
+        </div>
+      </aside>
+
+      <section class="bench card">
+        <div class="bench-head">
+          <div><span class="step">02</span><b>进行实验</b></div>
+          <div class="temperature">🌡 25.0 °C</div>
+        </div>
+
+        <div class="apparatus">
+          <div class="burette-wrap">
+            <div class="burette-label">HCl · 无色</div>
+            <div class="burette"><div id="buretteLiquid" class="burette-liquid"></div></div>
+            <div class="tap"></div>
+            <div id="drop" class="drop"></div>
+          </div>
+          <div id="beaker" class="beaker">
+            <div id="bubbles" class="bubbles"></div>
+            <div class="solution"></div>
+            <div class="beaker-marks"><i></i><i></i><i></i></div>
+            <span>Na₂CO₃(aq) · 无色</span>
+          </div>
+        </div>
+
+        <div class="added-row">
+          <span>已加入 <strong id="addedVolume">0.0</strong> mL</span>
+          <span>计划 <strong id="targetVolume">50.0</strong> mL</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="action-buttons">
+          <button id="addOneBtn" class="secondary">滴加 1 mL</button>
+          <button id="runBtn" class="primary">开始连续滴加</button>
+        </div>
+        <p class="hint">连续滴加可随时暂停；修改试剂参数会自动重置实验。</p>
+      </section>
+
+      <aside class="results card">
+        <div class="section-title"><span>03</span><div><b>实时结果</b><small>基于当前已加剂量</small></div></div>
+        <div id="phaseBadge" class="phase neutral">尚未加酸</div>
+        <div class="metrics">
+          <div><small>生成 CO₂</small><strong id="co2Mol">0.0000</strong><span>mol</span></div>
+          <div><small>标准状况体积</small><strong id="co2Volume">0.0</strong><span>mL</span></div>
+        </div>
+        <h3>烧杯内主要物种</h3>
+        <div class="species">
+          <div><span>CO₃²⁻</span><div><i id="carbonateBar"></i></div><output id="carbonateMol">0.0250 mol</output></div>
+          <div><span>HCO₃⁻</span><div><i id="bicarbonateBar"></i></div><output id="bicarbonateMol">0.0000 mol</output></div>
+          <div><span>过量 H⁺</span><div><i id="acidBar"></i></div><output id="acidMol">0.0000 mol</output></div>
+        </div>
+        <div id="observation" class="observation"><b>实验现象</b><p>无明显现象。</p></div>
+        <details>
+          <summary>查看计算依据</summary>
+          <div id="calculation" class="calculation"></div>
+        </details>
+      </aside>
+    </div>
+
+    <section class="teacher card">
+      <div class="section-title"><span>教学</span><div><b>课堂讲解面板</b><small>模型边界公开，避免“动画即真实”</small></div></div>
+      <div class="teacher-grid">
+        <article><h3>分步反应</h3><p>CO₃²⁻ + H⁺ → HCO₃⁻</p><p>HCO₃⁻ + H⁺ → CO₂↑ + H₂O</p></article>
+        <article><h3>当前模型假设</h3><p>25 °C、强电解质完全解离、反应完全、体积可加和；气体体积按标准状况 22.4 L/mol 显示。</p></article>
+        <article><h3>暂未模拟</h3><p>逸气动力学、CO₂ 在水中的溶解和平衡、活度、温升及雾滴。结果适用于常规课堂化学计量演示。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>定量结果使用守恒关系计算 · 教学使用前请结合教材条件复核</footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
