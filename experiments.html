@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>重点实验库 · 丹丹的化学星球</title>
+  <link rel="stylesheet" href="lab-library.css">
+  <link rel="stylesheet" href="catalog-overrides.css">
+  <link rel="stylesheet" href="site-polish.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">丹丹的化学星球 <span>实验库 0.2</span></a>
+    <div class="verified"><a href="curriculum.html" style="color:inherit;text-decoration:none">进入完整104项课程库 →</a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p>初中 · 高中 · 大学基础实验</p><h1>自己选试剂、控制剂量，观察真实结果</h1><span>所有上线实验均公开方程式、计算模型和适用边界。</span><br><a class="free-entry" href="lab-room.html">沉浸式实验室 →</a> <a class="free-entry secondary-entry" href="curriculum.html">完整课程实验库 →</a></div>
+      <div class="counter"><strong id="experimentCount">20</strong><small>可交互实验</small></div>
+    </section>
+    <nav class="filters" aria-label="实验筛选">
+      <button class="active" data-filter="all">全部</button><button data-filter="初中">初中</button><button data-filter="高中">高中</button><button data-filter="大学">大学</button><button data-filter="气体">气体</button><button data-filter="沉淀">沉淀</button><button data-filter="滴定">滴定</button><button data-filter="电化学">电化学</button><button data-filter="有机">有机</button><button data-filter="显色">显色</button><button data-filter="氧化还原">氧化还原</button><button data-filter="酸碱">酸碱</button>
+    </nav>
+    <div class="catalog-layout"><div id="cards" class="cards"></div></div>
+    <section class="coming"><h2>模型说明</h2><p>计量明确的实验使用物质的量守恒计算；平衡、配合和显色实验使用页面中公开的教学模型。危险气体、强氧化剂和含重金属实验仅用于课堂演示，不代表可以脱离实验室条件自行操作。</p></section>
+  </main>
+  <footer>教学模拟不替代真实实验 · 危险实验必须在教师指导和规范实验室条件下进行</footer>
+  <script src="experiment-data.js"></script>
+  <script src="lab-library.js"></script>
+</body>
+</html>
+

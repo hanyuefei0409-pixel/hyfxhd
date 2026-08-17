@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自由实验台 · 丹丹的化学星球</title><link rel="stylesheet" href="free-lab.css"><link rel="stylesheet" href="site-polish.css"></head><body>
+<header><a href="experiments.html">← 重点实验库</a><b>自由实验台 <span>规则引擎 0.4</span></b><small><a href="lab-room.html" style="color:inherit">进入沉浸式实验室 →</a></small></header>
+<main><section class="intro"><div><p>自主操作模式</p><h1>由你决定加什么、加多少、按什么顺序</h1><span>每次加入后保留烧杯内物质；选择“混合”或“加热”触发满足条件的反应。</span></div><button id="reset">清空实验台</button></section>
+<div class="lab-grid">
+ <aside class="panel reagent-panel"><div class="panel-head"><i>01</i><div><b>试剂柜</b><small>选择试剂与加入剂量</small></div></div>
+  <label>试剂类别<select id="category"></select></label><label>选择试剂<select id="reagent"></select></label><div id="doseControls"></div><button id="add" class="primary">加入烧杯</button><div id="reagentInfo" class="info"></div>
+ </aside>
+ <section class="panel stage"><div class="panel-head"><i>02</i><div><b>实验操作台</b><small>逐次加料 · 混合 · 加热</small></div></div>
+  <div class="bench"><div class="bottle"><span id="bottleName">试剂</span></div><div id="pour" class="pour"></div><div class="beaker"><div id="gas" class="gas"></div><div id="liquid" class="liquid"></div><div id="precipitate" class="precipitate"></div><span id="beakerLabel">空烧杯</span></div></div>
+  <div class="operations"><button id="mix">↻ 混合</button><button id="heat">♨ 加热</button></div><p id="stageMessage">先从试剂柜选择一种试剂加入烧杯。</p>
+ </section>
+ <aside class="panel record"><div class="panel-head"><i>03</i><div><b>烧杯与记录</b><small>当前实际物质组成</small></div></div><div id="status" class="status">尚无反应</div><h3>烧杯内物质</h3><div id="inventory" class="inventory"><p>空</p></div><h3>实验记录</h3><ol id="log"><li>实验开始</li></ol></aside>
+</div>
+<section class="rule-info"><b>科学边界</b><p>系统只计算已验证规则库中的组合；“暂无可靠模型”不等于现实中一定不反应。当前采用教学化学计量模型，暂不处理所有副反应、活度、溶解平衡和复杂动力学。</p><span id="ruleCount"></span></section>
+</main><script src="free-lab.js"></script></body></html>
+

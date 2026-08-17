@@ -1,0 +1,7 @@
+.catalog-layout .cards { grid-template-columns: repeat(3, 1fr); }
+.enter { display:inline-block; margin-top:13px; color:var(--green); font-size:11px; font-weight:bold; }
+.card:hover .enter { text-decoration:underline; }
+.free-entry{display:inline-block;margin-top:16px;padding:11px 17px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-size:12px;font-weight:bold}
+.secondary-entry{background:transparent;color:var(--green);border:1px solid var(--green)}
+@media(max-width:900px){.catalog-layout .cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.catalog-layout .cards{grid-template-columns:1fr}}
